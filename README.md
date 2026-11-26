@@ -43,3 +43,5 @@ Images are still cleaned in the visitor's browser; videos are uploaded to the se
 | `MAX_JOBS` | `10` (Docker: `2`) | videos processed at once |
 | `MAX_UPLOAD_MB` | `1024` (Docker: `300`) | largest video accepted |
 | `FFMPEG_PATH` | `bin/ffmpeg.exe` on Windows, else `ffmpeg` | ffmpeg to use |
+| `LOW_MEMORY` | off (Docker: `1`) | single-threaded x264, `veryfast` preset, short lookahead: keeps a 1080p encode under ~300 MB |
+| `X264_PRESET` | `medium` (`veryfast` with `LOW_MEMORY`) | x264 speed/quality preset |

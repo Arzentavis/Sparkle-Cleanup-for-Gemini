@@ -27,6 +27,8 @@ const HOST = process.env.HOST || '127.0.0.1';
 const ADDRESS = `http://localhost:${PORT}`;
 const MAX_VIDEOS = Number(process.env.MAX_JOBS) || 10;
 const MAX_UPLOAD = (Number(process.env.MAX_UPLOAD_MB) || 1024) * 1024 * 1024;
+const LOW_MEMORY = process.env.LOW_MEMORY === '1';
+const X264_PRESET = process.env.X264_PRESET || (LOW_MEMORY ? 'veryfast' : 'medium');
 const allowedHosts = new Set([
   `localhost:${PORT}`,
   `127.0.0.1:${PORT}`,
@@ -79,13 +81,17 @@ async function clean(job) {
   const colour = info.tags
     ? ['-color_range', info.tags[1], '-colorspace', info.tags[2], '-color_primaries', info.tags[3], '-color_trc', info.tags[4]]
     : [];
-  const decoder = spawn(FFMPEG, ['-v', 'error', '-i', input, '-map', '0:v:0', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-']);
+  // LOW_MEMORY keeps ffmpeg well under 512 MB (small cloud instances): one thread,
+  // a faster preset and a short lookahead. Locally the defaults favour quality.
+  const threads = LOW_MEMORY ? ['-threads', '1'] : [];
+  const x264 = LOW_MEMORY ? ['-x264-params', 'rc-lookahead=10:ref=2'] : [];
+  const decoder = spawn(FFMPEG, ['-v', 'error', ...threads, '-i', input, '-map', '0:v:0', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-']);
   const encoder = spawn(FFMPEG, [
     '-v', 'error', '-y',
     '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', `${VIDEO_MASK.width}x${VIDEO_MASK.height}`, '-r', info.fps, '-i', '-',
     '-i', input,
     '-map', '0:v:0', '-map', '1:a?',
-    '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', ...colour,
+    '-c:v', 'libx264', '-crf', '16', '-preset', X264_PRESET, ...threads, ...x264, '-pix_fmt', 'yuv420p', ...colour,
     '-c:a', 'copy', '-movflags', '+faststart', output,
   ], { stdio: ['pipe', 'ignore', 'pipe'] });
 
