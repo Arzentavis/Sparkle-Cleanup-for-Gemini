@@ -4,7 +4,7 @@
 import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { createReadStream, createWriteStream, mkdirSync, rmSync, statSync } from 'node:fs';
+import { createReadStream, createWriteStream, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -20,8 +20,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, 'public');
 // Locally on Windows everything comes from bin/. In the cloud (Docker/Linux) the
 // settings come from environment variables and ffmpeg from the system.
+const bundled = path.join(here, 'bin', 'ffmpeg.exe');
 const FFMPEG = process.env.FFMPEG_PATH
-  || (process.platform === 'win32' ? path.join(here, 'bin', 'ffmpeg.exe') : 'ffmpeg');
+  || (process.platform === 'win32' && existsSync(bundled) ? bundled : 'ffmpeg');
 const PORT = Number(process.env.PORT) || 5000;
 const HOST = process.env.HOST || '127.0.0.1';
 const ADDRESS = `http://localhost:${PORT}`;
