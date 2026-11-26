@@ -1,0 +1,6 @@
+# Bundled Windows binaries (180 MB; node.exe is over GitHub's 100 MB limit)
+bin/
+node_modules/
+# Local backups of the page
+public/index.original.html
+public/index.dark-v1.html

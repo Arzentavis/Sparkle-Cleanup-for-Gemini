@@ -1,0 +1,8 @@
+bin/
+node_modules/
+.git/
+test/
+src/
+scripts/
+public/index.original.html
+public/index.dark-v1.html
