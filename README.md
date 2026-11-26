@@ -23,6 +23,12 @@ are left intact. Use on media you generated yourself.
 Created by Arzentavis. Built on top of an open-source sparkle-removal core (see
 [Credits](#credits)), this project adds:
 
+- **The 1K, 2K and 1080p presets**: the three tabs and their exact sparkle positions
+  (48 px at 73 px / 89 px insets for images, 72 px at 144 px for video), measured from
+  real Gemini outputs, so every file of that size is cleaned at the right spot with no
+  guessing
+- **1080p video support**: frame-by-frame removal on the video's own YUV planes, with
+  the audio kept and the sparkle's edges smoothed after compression
 - **A redesigned, colourful interface**: each tab has its own colour theme, plus
   animated accents, glass panels, and light and dark modes
 - **Cloud deployment**: a `Dockerfile` and environment-variable configuration, running
@@ -80,7 +86,6 @@ with the Docker runtime, or on any Docker host.
 
 ## Credits
 
-The sparkle-removal algorithm (reverse alpha blending with fixed masks) is originally
-based on [gemini-watermark-remover](https://github.com/long66666/gemini-watermark-remover),
+The basic image technique (reversing the sparkle's alpha blend) is originally based on [gemini-watermark-remover](https://github.com/long66666/gemini-watermark-remover),
 used under the MIT License. See `LICENSE`. ffmpeg is licensed separately under the
 LGPL/GPL.
