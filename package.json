@@ -1,0 +1,23 @@
+{
+  "name": "watermark-remover",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remove the visible Gemini sparkle from your own 1K images, 2K images and 1080p videos. Runs only on this computer. SynthID provenance is left intact.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
