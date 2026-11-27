@@ -1,4 +1,4 @@
-# Watermark Remover
+# Sparkle Cleanup for Gemini
 
 **Live:** https://watermark-remover-gvav.onrender.com
 
@@ -44,8 +44,8 @@ You need [Node.js](https://nodejs.org) 18+ and [ffmpeg](https://ffmpeg.org) on y
 Images work without ffmpeg; only the video tab needs it.
 
 ```
-git clone https://github.com/Arzentavis/watermark-remover.git
-cd watermark-remover
+git clone https://github.com/Arzentavis/Sparkle-Cleanup-for-Gemini.git
+cd Sparkle-Cleanup-for-Gemini
 node server.mjs
 ```
 
